@@ -13,7 +13,8 @@ const paths = {
     html: { src: "app/**/*.html", dest: "dist/" },
     scss: { src: "app/scss/**/*.scss", dest: "dist/css/" },
     js:   { src: "app/js/**/*.js",     dest: "dist/js/"  },
-    img:  { src: "app/img/**/*.{png,jpg,jpeg,svg,gif,webp}", dest: "dist/img/" }
+    img:  { src: "app/img/**/*.{png,jpg,jpeg,svg,gif,webp}", dest: "dist/img/" },
+    json: { src: "app/*.json", dest: "dist/" }
 };
 
 function html() {
@@ -56,6 +57,12 @@ function imgs() {
         .pipe(dest(paths.img.dest));
 }
 
+function json() {
+    return src(paths.json.src)
+        .pipe(dest(paths.json.dest))
+        .pipe(browserSync.stream());
+}
+
 function reload(done) { browserSync.reload(); done(); }
 
 function serve() {
@@ -64,6 +71,7 @@ function serve() {
     watch(paths.scss.src, style);
     watch(paths.js.src, scripts);
     watch(paths.img.src, series(imgs, reload));
+    watch(paths.json.src, json);
 }
 
 const bootstrapCSS = () => {
@@ -76,11 +84,12 @@ const bootstrapJS = () => {
         .pipe(dest('dist/js'));
 }
 
-const build = series(parallel(html, style, scripts, imgs));
+const build = series(parallel(html, style, scripts, imgs, json));
 
 exports.html = html;
 exports.style = style;
 exports.scripts = scripts;
 exports.imgs = imgs;
+exports.json = json;
 exports.build = build;
 exports.default = series(build, serve);
