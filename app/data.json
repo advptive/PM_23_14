@@ -1,0 +1,30 @@
+{
+    "personal": {
+        "firstName": "Laura",
+        "lastName": "Anderson",
+        "title": "Web Design & Developer"
+    },
+    "experience": [
+        {
+            "title": "SENIOR",
+            "subtitle": "WEB DEVELOPER",
+            "date": "Jan 2013 - Dec 2015",
+            "company": "Company Name | Location",
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam ."
+        },
+        {
+            "title": "MASTER",
+            "subtitle": "WEB DEVELOPER",
+            "date": "Mar 2010 - Feb 2012",
+            "company": "Company Name | Location",
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam ."
+        },
+        {
+            "title": "JQUERY",
+            "subtitle": "EXPERTISE",
+            "date": "Apr 2008 - May 2010",
+            "company": "Company Name | Location",
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam ."
+        }
+    ]
+}

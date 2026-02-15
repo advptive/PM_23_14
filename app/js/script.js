@@ -1,4 +1,20 @@
-const fullUserName = "Laura Anderson";
+let fullUserName = "Laura Anderson";
+let experienceItms = [];
+
+
+function loadDataFromJson() {
+    return fetch('data.json')
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+            }
+            return response.json();
+        })
+        .catch(function (err) {
+            console.error('loadDataFromJson:', err);
+            return null;
+        });
+}
 
 function setUserName() {
     const firstNameElement = document.querySelector('.header-section .first-name');
@@ -11,33 +27,22 @@ function setUserName() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    setUserName();
+document.addEventListener('DOMContentLoaded', function () {
+    loadDataFromJson().then(function (data) {
+        if (data) {
+            if (data.personal) {
+                fullUserName = [data.personal.firstName, data.personal.lastName].filter(Boolean).join(' ') || fullUserName;
+            }
+            if (Array.isArray(data.experience)) {
+                experienceItms = data.experience;
+            }
+            setUserName();
+            renderExperienceItems();
+        }
+        initSectionToggles();
+    });
 });
 
-const experienceItms = [
-    {
-        title: 'SENIOR',
-        subtitle: 'WEB DEVELOPER',
-        date: 'Jan 2013 - Dec 2015',
-        company: 'Company Name | Location',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam .'
-    },
-    {
-        title: 'MASTER',
-        subtitle: 'WEB DEVELOPER',
-        date: 'Mar 2010 - Feb 2012',
-        company: 'Company Name | Location',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam .'
-    },
-    {
-        title: 'JQUERY',
-        subtitle: 'EXPERTISE',
-        date: 'Apr 2008 - May 2010',
-        company: 'Company Name | Location',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam .'
-    }
-]
 
 function renderExperienceItems() {
     const experienceSection = document.querySelector('.experience-section');
@@ -96,10 +101,6 @@ function renderExperienceItems() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    renderExperienceItems();
-    initSectionToggles();
-});
 
 function initSectionToggles() {
     const experienceTitle = document.querySelector('.experience-section .main-section-title');
